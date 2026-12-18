@@ -1,0 +1,25 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/AntonioMPSpain/reportaudit-lab/vex/2026-001",
+  "author": "Antonio Martinez Pallares <thrasgo@gmail.com>",
+  "timestamp": "2026-12-14T20:55:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34069",
+        "aliases": [
+          "GHSA-2g68-c3qc-8985"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/werkzeug@3.0.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "CVE-2024-34069 afecta únicamente al depurador interactivo de Werkzeug (modo debug habilitado). En ReportAudit el servicio arranca explícitamente con debug=False en app/servicio.py línea 64 (app.run(host=\"127.0.0.1\", port=config[\"servicio\"][\"puerto\"], debug=False)), por lo que el código vulnerable nunca se ejecuta. Aun así, Werkzeug se actualizará mediante el PR de Dependabot por defensa en profundidad."
+    }
+  ]
+}
