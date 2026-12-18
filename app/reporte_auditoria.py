@@ -21,7 +21,7 @@ SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 
 RUTA_DB = os.path.join(os.path.dirname(__file__), "..", "reportes.db")
 
-NOMBRE_HTML_VALIDO = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.html")
+NOMBRE_HTML_VALIDO = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,100}\.html$")
 
 
 def cargar_configuracion(ruta_config):
